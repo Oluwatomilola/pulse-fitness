@@ -1,6 +1,6 @@
 from django.shortcuts import render
 from django.http import JsonResponse
-from .models import GymClass, Member
+from .models import Bookings, GymClass, Member
 
 # Create your views here.
 def gym_classes(request):
@@ -19,3 +19,6 @@ def member_list(request):
     members = list(Member.objects.values())
     return JsonResponse({"members": members})
 
+def bookings_list(request):
+    bookings = list(Bookings.objects.values())
+    return JsonResponse({"bookings": bookings})

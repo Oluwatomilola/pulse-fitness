@@ -23,4 +23,5 @@ urlpatterns = [
     path('api/classes/', views.class_list),
     path('api/classes/open/', views.open_class_list),
     path('api/members/', views.member_list),
+    path('api/bookings/', views.bookings_list),
 ]
