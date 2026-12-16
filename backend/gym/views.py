@@ -18,3 +18,4 @@ def open_class_list(request):
 def member_list(request):
     members = list(Member.objects.values())
     return JsonResponse({"members": members})
+
