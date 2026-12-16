@@ -1,8 +1,20 @@
 from django.shortcuts import render
 from django.http import JsonResponse
-from .models import GymClass
+from .models import GymClass, Member
 
 # Create your views here.
 def gym_classes(request):
     classes = list(GymClass.objects.values())
     return JsonResponse({"classes": classes})
+
+def class_list(request):
+    classes = list(GymClass.objects.values())
+    return JsonResponse({"classes": classes})
+
+def open_class_list(request):
+    classes = list(GymClass.objects.filter(spots__gt=0).values())
+    return JsonResponse({"classes": classes})
+
+def member_list(request):
+    members = list(Member.objects.values())
+    return JsonResponse({"members": members})

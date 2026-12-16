@@ -16,7 +16,11 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from gym import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('api/classes/', views.class_list),
+    path('api/classes/open/', views.open_class_list),
+    path('api/members/', views.member_list),
 ]
